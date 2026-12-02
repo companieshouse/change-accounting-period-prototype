@@ -1,0 +1,102 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  What date should accounting period end? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "includes/phase-banner.html" %}
+  {% include "includes/back-link.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!-- Check for error -->
+    {% if errorPeriodEndDate %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+    <form action="{{currentUrl}}" method="post">
+
+      <!-- Check for error -->
+      {% if errorPeriodDay or errorPeriodMonth or errorPeriodYear or errorIncorrectDate %}
+      <div class="govuk-form-group govuk-form-group--error">
+      {% else %}
+      <div class="govuk-form-group">
+      {% endif %} 
+        <fieldset class="govuk-fieldset" role="group" aria-describedby="periodEndDate-hint">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <span class="govuk-caption-m">BIG SHOP LTD ({{ data['companyNumber'] }})</span>   
+            <h1 class="govuk-fieldset__heading">
+              Enter the date you want this accouting period to end
+            </h1>
+          </legend>
+          <!-- Check for error -->
+          {% if errorIncorrectDate %}
+          <p id="periodEndDate-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Enter a date between *** and ***
+          </p>
+          {% elif errorPeriodDay or errorPeriodMonth or errorPeriodYear %}
+          <p id="periodEndDate-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> The date must include a day, month and year
+          </p>
+          {% endif %} 
+          <div id="periodDate-hint" class="govuk-hint">
+            You can select any date between *** and ***.
+          </div>
+          <div class="govuk-date-input" id="periodDate">
+            <div class="govuk-date-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label govuk-date-input__label" for="periodDate-day">
+                  Day
+                </label>
+                <!-- Check for error -->
+                {% if errorPeriodDay %}
+                <input class="govuk-input govuk-date-input__input govuk-input--width-2 govuk-input--error" id="periodDate-day" name="periodDate-day" type="text" value="{{ data['periodDate-day'] }}">
+                {% else %}
+                <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="periodDate-day-one" name="periodDate-day" type="text">
+                {% endif %} 
+              </div>
+            </div>
+            <div class="govuk-date-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label govuk-date-input__label" for="periodDate-month">
+                  Month
+                </label>
+                <!-- Check for error -->
+                {% if errorPeriodMonth %}
+                <input class="govuk-input govuk-date-input__input govuk-input--width-2 govuk-input--error" id="periodDate-month" name="periodDate-month" type="text" value="{{ data['periodDate-month'] }}">
+                {% else %}
+                <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="periodDate-month-one" name="periodDate-month" type="text">
+                {% endif %} 
+              </div>
+            </div>
+            <div class="govuk-date-input__item">
+              <div class="govuk-form-group">
+                <label class="govuk-label govuk-date-input__label" for="periodDate-year">
+                  Year
+                </label>
+                <!-- Check for error -->
+                {% if errorPeriodYear %}
+                <input class="govuk-input govuk-date-input__input govuk-input--width-4 govuk-input--error" id="periodDate-year" name="periodDate-year" type="text" value="{{ data['periodDate-year'] }}">
+                {% else %}
+                <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="periodDate-year" name="periodDate-year" type="text">
+                {% endif %} 
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+
+{% endblock %}

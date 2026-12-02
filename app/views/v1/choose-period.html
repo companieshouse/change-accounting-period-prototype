@@ -1,0 +1,72 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Which accounting period do you want to change? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "includes/phase-banner.html" %}
+  {% include "includes/back-link.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <!-- Check for error -->
+    {% if errorPeriod %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+    <form action="{{currentUrl}}" method="post">
+
+      <!-- Check for error -->
+      {% if errorPeriod %}
+      <div class="govuk-form-group govuk-form-group--error">
+      {% else %}
+      <div class="govuk-form-group">
+      {% endif %} 
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <span class="govuk-caption-m">BIG SHOP LTD ({{ data['companyNumber'] }})</span>   
+            <h1 class="govuk-fieldset__heading">
+            Which accounting period would you like to change?
+            </h1>
+          </legend>
+          <div id="period-hint" class="govuk-hint">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </div>
+          <!-- Check for error -->
+          {% if errorPeriod %}
+          <p id="period-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select the accounting period would you like to change
+          </p>
+          {% endif %} 
+
+          <div class="govuk-radios" data-module="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="period" name="period" type="radio" value="2027">
+              <label class="govuk-label govuk-radios__label" for="period">
+                Current accounting period to 31st January 2027
+              </label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="period-2" name="period" type="radio" value="2026">
+              <label class="govuk-label govuk-radios__label" for="period-2">
+                Immediately previous accounting period to 31st January 2026
+              </label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+
+{% endblock %}

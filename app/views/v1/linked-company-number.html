@@ -1,0 +1,65 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  What is the company number of the linked company? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "includes/phase-banner.html" %}
+  {% include "includes/back-link.html" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <!-- Check for error -->
+      {% if errorLinkedCompanyNumber %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+      {% endif %}
+
+      <form action="{{currentUrl}}" method="post">
+
+        <!-- Check for error -->
+        {% if errorLinkedCompanyNumber %}
+          <div class="govuk-form-group govuk-form-group--error">
+        {% else %}
+          <div class="govuk-form-group">
+        {% endif %} 
+          <span class="govuk-caption-m">BIG SHOP LTD ({{ data['companyNumber'] }})</span> 
+          <h1 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--l" for="linkedCompanyNumber">
+              What is the company number of the parent or child company?
+            </label>
+          </h1>
+          <div id="linkedCompanyNumber-hint" class="govuk-hint">
+            Enter the 8 character company number. 
+          </div>
+          <!-- Check for error -->
+          {% if errorLinkedCompanyNumber %}
+          <p id="linkedCompanyNumber-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Enter the company number of the parent or child company
+          </p>
+          {% endif %} 
+          <input class="govuk-input govuk-input--width-10" id="linkedCompanyNumber" name="linkedCompanyNumber" type="text" aria-describedby="parentCompanyNumber-hint">
+        </div>  
+        
+        <div class="govuk-inset-text">
+          If you have a company number that's 7 characters or less, enter zeros at the start so that it's 8 characters in total. For example, if it's 12345, enter 00012345.
+        </div>
+
+        {{ govukDetails({
+          summaryText: "How do I find the company number",
+          html: 'You can find this by searching for the company on the <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/">Companies House register (Opens in a new tab)</a>.'
+        }) }}
+              
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+    </div>
+  </div>
+{% endblock %}

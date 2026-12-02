@@ -1,0 +1,62 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  What is the authentication code? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "includes/phase-banner.html" %}
+  {% include "includes/back-link.html" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <!-- Check for error -->
+      {% if errorAuthCode %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+      {% endif %}
+
+      <form action="{{currentUrl}}" method="post">
+
+        <!-- Check for error -->
+        {% if errorAuthCode %}
+          <div class="govuk-form-group govuk-form-group--error">
+        {% else %}
+          <div class="govuk-form-group">
+        {% endif %} 
+            <span class="govuk-caption-m">BIG SHOP LTD ({{ data['companyNumber'] }})</span>   
+            <h1 class="govuk-label-wrapper">
+              <label class="govuk-label govuk-label--l" for="authCode">
+                Enter the company authentication code
+              </label>
+            </h1>
+            <div id="authCode-hint" class="govuk-hint">
+              This is a 6 character code issued by us to each company. 
+            </div>
+            <!-- Check for error -->
+            {% if errorAuthCode %}
+              <p id="authCode-error" class="govuk-error-message">
+                <span class="govuk-visually-hidden">Error:</span> Enter the company authentication code
+              </p>
+            {% endif %} 
+            <input class="govuk-input govuk-input--width-10 govuk-!-margin-bottom-5" id="authCode" name="authCode" type="text" aria-describedby="authCode-hint"/>
+          </div>
+
+          {{ govukDetails({
+            summaryText: "I do not have an authentication code",
+            html: 'You\'ll need to <a class="govuk-link" href="V2/review-address">request an authentication code</a>. It is sent by post.'
+          }) }}
+
+            
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+
+      </form>
+    </div>
+  </div>
+{% endblock %}

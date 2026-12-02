@@ -1,0 +1,162 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ serviceName }}
+{% endblock %}
+
+{% block beforeContent %}
+
+{% endblock %}
+
+{% block content %}
+  {{ govukTag({
+    classes: "govuk-tag--blue govuk-!-margin-bottom-4",
+    text: "version 1"
+  }) }}
+
+
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl">
+       {{serviceName}}<span class="govuk-caption-xl"></span>
+      </h1>
+
+      <a href="start" role="button" draggable="false" class="govuk-button govuk-button--start" data-module="govuk-button">
+        Start now
+      </a>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h2 class="govuk-heading-l" id="individualScreenLinks">Individual screen links</h2>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="start">Start</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="sign-in">sign-in</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="create-or-sign-in">create-or-sign-in</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="sign-in-email">sign-in-email</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="sign-in-password">sign-in-password</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="company-number">company-number</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="confirm-company">confirm-company</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="auth-code">auth-code</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="choose-period">choose-period</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="period-end-date">period-end-date</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="reason-for-change">reason-for-change</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="secretary-code">secretary-code</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="linked-company-number">linked-company-number</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="confirm-linked-company">confirm-linked-company</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="linked-company-relationship">linked-company-relationship</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="check-details">check-details</a>
+        </li> 
+        <li>
+          <a class="govuk-link govuk-link--no-visited-state" href="request-submitted">request-submitted</a>
+        </li> 
+      </ul>
+
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
+      <h2 class="govuk-heading-l">Prototype data</h2>
+
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Show branch where user has changed date more then once in 5 years
+          </h2>
+        </div>
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list">
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Company number
+              </dt>
+              <dd class="govuk-summary-list__value">
+                12345678
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Show date outside allowed bounds error on period-end-date page
+          </h2>
+        </div>
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list">
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Day
+              </dt>
+              <dd class="govuk-summary-list__value">
+                30
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
+      <h2 class="govuk-heading-l" id="authScreens">Changes this version</h2>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>
+          First version
+        </li> 
+      </ul>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
+      <h2 class="govuk-heading-l" id="authScreens">Journey flow</h2>
+      <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" target="_blank" href="https://app.mural.co/t/companieshouse8589/m/companieshouse8589/1795604092844/1f5787fcfc2812763cb47442e602b53f675af753">Flow diagrams</a></p>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+    </div>
+  </div>
+
+
+
+
+
+{% endblock %}

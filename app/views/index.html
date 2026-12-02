@@ -1,0 +1,68 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Home – {{serviceName}} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+
+{% endblock %}
+
+
+{% block content %}
+  <div class="govuk-width-container">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-xl">
+          {{ serviceName }}
+        </h1>
+
+        {{ govukWarningText({
+          text: "This prototype is being actively worked on - things might break or change very quickly",
+          iconFallbackText: "Warning"
+        }) }}
+
+
+        <h2 class="govuk-heading-l govuk-!-padding-top-4">
+          Prototypes
+        </h2>
+
+        <h3 class="govuk-heading-m govuk-!-padding-top-4">
+          IDV prototypes
+        </h3>
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="col">Version</th>
+              <th class="govuk-table__header" scope="col">Date</th>
+              <th class="govuk-table__header" scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">
+                <a href="v1/index">V1</a>
+              </td>
+              <td class="govuk-table__cell">
+                November 2026
+              </td>
+              <td class="govuk-table__cell">
+                <strong class="govuk-tag govuk-tag--red">
+                  Started
+                </strong>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="govuk-heading-s govuk-!-padding-top-4">
+          <a href="prototype-history">Prototype change history</a>
+        </h3>
+
+
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

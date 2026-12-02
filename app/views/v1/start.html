@@ -1,0 +1,178 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Change your company's year end
+{% endblock %}
+
+{% set serviceName %}
+{% endset %}
+
+{% block beforeContent %}
+  <div class="govuk-breadcrumbs">
+    <ol class="govuk-breadcrumbs__list">
+      <li class="govuk-breadcrumbs__list-item">
+        <a class="govuk-breadcrumbs__link" href="#">Home</a>
+      </li>
+      <li class="govuk-breadcrumbs__list-item">
+        <a class="govuk-breadcrumbs__link" href="#">Money</a>
+      </li>
+      <li class="govuk-breadcrumbs__list-item">
+        <a class="govuk-breadcrumbs__link" href="#">Business tax</a>
+      </li>
+      <li class="govuk-breadcrumbs__list-item">
+        <a class="govuk-breadcrumbs__link" href="#">Corporation tax</a>
+      </li>
+      <li class="govuk-breadcrumbs__list-item">
+        <a class="govuk-breadcrumbs__link" href="#">Changes to your company</a>
+      </li>
+    </ol>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">
+        Change your company's year end
+      </h1>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <p class="govuk-body">
+        You can change your company’s year end (also known as its ‘accounting 
+        reference date’) to make your company’s financial year run for more or 
+        less than 12 months.
+      </p>
+      
+      <p class="govuk-body">
+        You can only do this for your company’s 
+        current financial year or the one immediately before it.
+      </p>
+
+      <p class="govuk-body">
+        Changing your company’s year end will also change your 
+        <a href="#">deadline for filing accounts</a>, unless you’re lengthening 
+        your company’s first financial year.
+      </p>
+
+      <div class="govuk-inset-text">
+        If you had an extension to your deadline for filing accounts for that year, 
+        it will no longer apply. If your new deadline has already passed when you 
+        change your company’s year end, you’ll have to pay a late filing penalty.
+      </div>
+
+      <h2 class="govuk-heading-m">The rules on changing your financial year end</h2>
+
+      <p class="govuk-body">
+        You can shorten your company’s financial year as many times as you like - the 
+        minimum period you can shorten it by is 1 day.
+      </p>
+      
+      <p class="govuk-body">
+        You can lengthen your company’s financial year:
+      </p>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>to a maximum of 18 months, or longer if your company’s in administration</li>
+        <li>once every 5 years</li>
+      </ul>
+
+      <p class="govuk-body">
+        You can only lengthen the financial year more often than every 5 years if:
+      </p>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>the company is in administration</li>
+        <li>you’re aligning dates with a subsidiary or parent company</li>
+        <li>you have special permission from Companies House</li>
+      </ul>
+
+      <div class="govuk-warning-text">
+        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+        <strong class="govuk-warning-text__text">
+          <span class="govuk-visually-hidden">Warning</span>
+          You cannot change your company’s year end when its accounts are overdue.
+        </strong>
+      </div>
+
+      <h2 class="govuk-heading-m">Apply online</h2>
+
+      {{ govukButton({
+        text: "Start now",
+        href: "sign-in",
+        isStartButton: true
+      }) }}
+
+      <h2 class="govuk-heading-m">Apply by post</h2>
+
+      <p class="govuk-body">
+        Download and fill in the <a href="#">application form</a> and send it to the address on the form.
+      </p>
+
+      <h2 class="govuk-heading-m">Changing your company’s Corporation Tax accounting period</h2>
+
+      <p class="govuk-body">Changing your company’s year end with Companies House will normally affect your 
+        company’s accounting period for Corporation Tax.
+      </p>
+      
+      <p class="govuk-body">
+        You must <a href="#">update your accounting period dates with HM Revenue and Customs (HMRC)</a>
+        if you’ve shortened or lengthened your financial year.
+      </p>
+
+      <hr class="blue">
+
+      <h3 class="govuk-heading-s">Explore the topic</h2>
+      
+      <ul class="govuk-list">
+        <li>
+          <a class="govuk-link govuk-!-font-weight-bold govuk-body-s" href="#">Changes to your company</a>
+        </li>
+        <li>
+          <a class="govuk-link govuk-!-font-weight-bold govuk-body-s" href="#">Running a business</a>
+        </li>
+        <li>
+          <a class="govuk-link govuk-!-font-weight-bold govuk-body-s" href="#">Corporation Tax</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="govuk-grid-column-one-third">
+
+      <hr class="blue">
+
+      <h3 class="govuk-heading-s">Related content</h2>
+      
+      <ul class="govuk-list">
+        <li>
+          <a class="govuk-link govuk-body-s" href="#">Corporation Tax rates, expenses and reliefs</a>
+        </li>
+        <li>
+          <a class="govuk-link govuk-body-s" href="#">Filing your accounts and Company Tax Return</a>
+        </li>
+        <li>
+          <a class="govuk-link govuk-body-s" href="#">Accounts and tax returns for private limited companies</a>
+        </li>
+        <li>
+          <a class="govuk-link govuk-body-s" href="#">Your limited company's first accounts and Company Tax Return</a>
+        </li>
+      </ul>
+
+      <hr>
+
+      <ul class="govuk-list">
+        <li>
+          <p class="govuk-body-s">Collection</p>
+        </li>
+        <li>
+          <a class="govuk-link govuk-body-s govuk-!-font-weight-bold" href="#">Corporation Tax: detailed information</a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+
+
+{% endblock %}

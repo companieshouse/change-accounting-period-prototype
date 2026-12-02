@@ -1,0 +1,140 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Check details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "includes/phase-banner.html" %}
+  {% include "includes/back-link.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form action="{{currentUrl}}" method="post">
+
+      <span class="govuk-caption-m">BIG SHOP LTD ({{ data['companyNumber'] }})</span>   
+      <h1 class="govuk-heading-l">Check and confirm details</h1>
+
+      <dl class="govuk-summary-list">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Company name</dt>
+          <dd class="govuk-summary-list__value">
+            BIG SHOP LTD
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Company number</dt>
+          <dd class="govuk-summary-list__value">{{ data['companyNumber'] }}</dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="company-number">Change<span class="govuk-visually-hidden">company number</span></a>
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Accounting period being changed</dt>
+          <dd class="govuk-summary-list__value">
+            Current accounting period to 31st January 2027
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="choose-period">Change<span class="govuk-visually-hidden">accounting period</span></a>
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">New accounting period end date</dt>
+          <dd class="govuk-summary-list__value">
+            1st March 2027
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="period-end-date">Change<span class="govuk-visually-hidden">period end date</span></a>
+          </dd>
+        </div>
+
+        <!-- At least one other request in last 5 years -->
+        {% if (data['companyNumber'] == '12345678') %}
+
+          {% if (data['reason'] == 'administration') %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Why are you allowed to change your accounting period</dt>
+            <dd class="govuk-summary-list__value">
+              The company is in administration
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="reason-for-change">Change<span class="govuk-visually-hidden">reason for change</span></a>
+            </dd>
+          </div>
+          {% elif (data['reason'] == 'secretaryState')  %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Why are you allowed to change your accounting period</dt>
+            <dd class="govuk-summary-list__value">
+              You have specific approval of the Secretary of State
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="reason-for-change">Change<span class="govuk-visually-hidden">reason for change</span></a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Secretary of State authorisation code</dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['secretaryCode'] }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="secretary-code">Change<span class="govuk-visually-hidden">secretary of state authorisation code</span></a>
+            </dd>
+          </div>
+          {% elif (data['reason'] == 'linkedCompany')  %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Why are you allowed to change your accounting period</dt>
+            <dd class="govuk-summary-list__value">
+              You are changing the accounting reference period to align 
+              with that of a parent or subsidiary undertaking established 
+              in the UK
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="reason-for-change">Change<span class="govuk-visually-hidden">reason for change</span></a>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              {% if (data['relationship'] == 'parent') %}
+                Parent 
+              {% else %}
+                Subsidiary
+              {% endif %}
+              company name</dt>
+            <dd class="govuk-summary-list__value">
+              NR1 TRADINGS
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              {% if (data['relationship'] == 'parent') %}
+                Parent 
+              {% else %}
+                Subsidiary
+              {% endif %}
+              company number</dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['linkedCompanyNumber'] }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="linked-company-number">Change<span class="govuk-visually-hidden">linked company number</span></a>
+            </dd>
+          </div>
+
+          {% endif %}
+
+        {% endif %}
+
+      </dl>
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+
+{% endblock %}
