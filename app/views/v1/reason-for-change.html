@@ -31,18 +31,27 @@
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
             <span class="govuk-caption-m">BIG SHOP LTD ({{ data['companyNumber'] }})</span>   
             <h1 class="govuk-fieldset__heading">
-              Why are you allowed to change your accounting period
+              This company's financial year end has already been changed
             </h1>
           </legend>
-          <div id="reason-hint" class="govuk-hint">
-            As you are changing your accounting period more then once in five years, you must provide a reason why
-          </div>
+
+
+
+          <p>The financial year end for BIG SHOP LTD (11112222) has already been changed in the last 5 years.</p>
+          <p>Unless we have already sent you an official code to approve the change, you can only change it again if: </p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>the company is in administration</li>
+            <li>you need to align the accounting reference period with a parent or subsidiary of the company</li>
+            </ul>
           <!-- Check for error -->
           {% if errorReason %}
           <p id="reason-error" class="govuk-error-message">
             <span class="govuk-visually-hidden">Error:</span> Select why you want to change the accounting period
           </p>
           {% endif %} 
+
+
+          <h2 class="govuk-heading-m">Why do you need to change the financial year end? </h2>
 
           <div class="govuk-radios" data-module="govuk-radios">
             <div class="govuk-radios__item">
@@ -51,20 +60,21 @@
                 The company is in administration
               </label>
             </div>
-            <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="reason-2" name="reason" type="radio" value="secretaryState">
-              <label class="govuk-label govuk-radios__label" for="reason-2">
-                You have specific approval of the Secretary of State
-              </label>
-            </div>
+
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="reason-3" name="reason" type="radio" value="linkedCompany">
               <label class="govuk-label govuk-radios__label" for="reason-3">
-                You are changing the accounting reference period to align 
-                with that of a parent or subsidiary undertaking established 
-                in the UK
+                To align the accounting reference period with a parent or subsidiary of the company
               </label>
             </div>
+            <div class="govuk-radios__divider">or</div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="reason-2" name="reason" type="radio" value="secretaryState">
+              <label class="govuk-label govuk-radios__label" for="reason-2">
+                I have an approval code from Companies House to change the date 
+              </label>
+            </div>
+
           </div>
         </fieldset>
       </div>
