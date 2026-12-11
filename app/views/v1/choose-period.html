@@ -35,8 +35,7 @@
             </h1>
           </legend>
           <div id="period-hint" class="govuk-hint">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </div>
+            If you've already changed your accounting period in the last 5 years, you must have a valid reason or approval to change it again. </div>
           <!-- Check for error -->
           {% if errorPeriod %}
           <p id="period-error" class="govuk-error-message">
@@ -48,13 +47,13 @@
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="period" name="period" type="radio" value="2027">
               <label class="govuk-label govuk-radios__label" for="period">
-                Current accounting period to 31st January 2027
+                Current accounting period to 31 January 2027
               </label>
             </div>
             <div class="govuk-radios__item">
               <input class="govuk-radios__input" id="period-2" name="period" type="radio" value="2026">
               <label class="govuk-label govuk-radios__label" for="period-2">
-                Immediately previous accounting period to 31st January 2026
+                The accounting period immediately before 31 January 2026
               </label>
             </div>
           </div>

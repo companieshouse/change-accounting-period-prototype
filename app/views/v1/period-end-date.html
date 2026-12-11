@@ -31,7 +31,7 @@
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
             <span class="govuk-caption-m">BIG SHOP LTD ({{ data['companyNumber'] }})</span>   
             <h1 class="govuk-fieldset__heading">
-              Enter the date you want this accouting period to end
+              Enter the date you want the financial year to end
             </h1>
           </legend>
           <!-- Check for error -->
@@ -45,7 +45,7 @@
           </p>
           {% endif %} 
           <div id="periodDate-hint" class="govuk-hint">
-            You can select any date between *** and ***.
+            You cannot extend the accounting period beyond 18 months, unless the company is in administration. 
           </div>
           <div class="govuk-date-input" id="periodDate">
             <div class="govuk-date-input__item">
@@ -88,8 +88,14 @@
               </div>
             </div>
           </div>
+
+          <div class="govuk-inset-text">Changing your company's financial year end will affect your filing deadline. You should make sure you are able to meet the new filing deadline. </div>
+
+
         </fieldset>
       </div>
+
+      
 
       {{ govukButton({
         text: "Continue"
