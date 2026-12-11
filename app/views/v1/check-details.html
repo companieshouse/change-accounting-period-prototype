@@ -35,7 +35,7 @@
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Accounting period being changed</dt>
           <dd class="govuk-summary-list__value">
-            Current accounting period to 31st January 2027
+            Current accounting period to 31 January 2027
           </dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="choose-period">Change<span class="govuk-visually-hidden">accounting period</span></a>
@@ -44,12 +44,14 @@
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">New accounting period end date</dt>
           <dd class="govuk-summary-list__value">
-            1st March 2027
+            1 March 2027
           </dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="period-end-date">Change<span class="govuk-visually-hidden">period end date</span></a>
           </dd>
         </div>
+
+
 
         <!-- At least one other request in last 5 years -->
         {% if (data['companyNumber'] == '12345678') %}
@@ -128,6 +130,9 @@
         {% endif %}
 
       </dl>
+
+
+      <div class="govuk-inset-text">The new filing deadline for the company's annual accounts will be <strong>1 December 2027</strong>. </div>
 
       {{ govukButton({
         text: "Save and continue"
